@@ -1,0 +1,302 @@
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --line: #dbe3ee;
+  --text: #17202a;
+  --muted: #5d6b7a;
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --chip: #eef2f7;
+  --success: #166534;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar,
+.panel,
+.provider-item,
+.job-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.topbar h1,
+.panel-heading h2,
+.provider-item h3,
+.job-title {
+  margin: 0;
+}
+
+.intro,
+.helper,
+.provider-status,
+.provider-meta,
+.job-subtitle,
+.job-meta,
+.job-summary,
+.activity-text,
+.empty-state p,
+.sync-box p,
+.sync-box small {
+  color: var(--muted);
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.button-primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.panel {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.summary-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.summary-item .label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.summary-item strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.5rem;
+}
+
+.sync-box {
+  margin-top: 14px;
+}
+
+.sync-box p,
+.sync-box small {
+  margin: 0;
+}
+
+.controls-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.helper {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.panel-heading {
+  margin-bottom: 12px;
+}
+
+.provider-list,
+.job-list {
+  display: grid;
+  gap: 12px;
+}
+
+.provider-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+}
+
+.provider-status,
+.provider-meta,
+.job-subtitle,
+.job-meta,
+.job-summary {
+  margin: 4px 0 0;
+}
+
+.job-card {
+  padding: 16px;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.job-source {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.job-title a {
+  text-decoration: none;
+}
+
+.job-title a:hover {
+  text-decoration: underline;
+}
+
+.job-badge,
+.chip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip-button {
+  cursor: pointer;
+  background: #fff;
+}
+
+.chip-button.is-active {
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+  color: var(--primary);
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.activity-text {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .topbar,
+  .provider-item,
+  .job-header {
+    flex-direction: column;
+  }
+
+  .summary-grid,
+  .control-row {
+    grid-template-columns: 1fr;
+  }
+
+  .button,
+  .chip-button {
+    width: 100%;
+  }
+
+  .job-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

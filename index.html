@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobMaster</title>
+    <meta
+      name="description"
+      content="A simple modular job tracker for collecting jobs from multiple company APIs."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">JobMaster</p>
+          <h1>Simple job tracking</h1>
+          <p class="intro">One clean place to view jobs from multiple company APIs.</p>
+        </div>
+        <button class="button button-primary" id="refresh-all-button" type="button">
+          Refresh
+        </button>
+      </header>
+
+      <section class="panel summary-panel">
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Visible jobs</span>
+            <strong id="total-count">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="label">Saved</span>
+            <strong id="saved-count">0</strong>
+          </div>
+          <div class="summary-item">
+            <span class="label">Applied</span>
+            <strong id="applied-count">0</strong>
+          </div>
+        </div>
+        <div class="sync-box">
+          <p id="sync-text">Waiting for first sync.</p>
+          <small id="sync-time">Not synced yet</small>
+        </div>
+      </section>
+
+      <section class="panel controls-panel">
+        <label class="field field-wide">
+          <span>Search</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search title, company, location, category"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="control-row">
+          <label class="field">
+            <span>Provider</span>
+            <select id="provider-filter"></select>
+          </label>
+
+          <label class="field">
+            <span>Status</span>
+            <select id="job-status-filter">
+              <option value="all">All</option>
+              <option value="new">New</option>
+              <option value="saved">Saved</option>
+              <option value="applied">Applied</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="helper">
+          Serve this folder as <code>http://localhost:PORT</code>. Dow Jones rejects
+          <code>file:///</code>, <code>127.0.0.1</code>, and LAN IP origins.
+        </p>
+      </section>
+
+      <section class="panel providers-panel">
+        <div class="panel-heading">
+          <h2>Providers</h2>
+        </div>
+        <div id="provider-list" class="provider-list"></div>
+      </section>
+
+      <section class="panel jobs-panel">
+        <div class="panel-heading">
+          <h2>Jobs</h2>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p id="empty-text">No jobs yet.</p>
+        </div>
+        <div id="job-list" class="job-list"></div>
+      </section>
+
+      <section class="panel notes-panel">
+        <div class="panel-heading">
+          <h2>Latest activity</h2>
+        </div>
+        <p id="activity" class="activity-text">
+          Your sync history and provider errors will appear here.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
